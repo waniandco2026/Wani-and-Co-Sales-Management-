@@ -1,4 +1,4 @@
-const V='wani-v4',T='wani-tiles',U='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.';
+const V='wani-v5',T='wani-tiles',U='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.';
 const SH=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(async c=>{await c.addAll(SH);await Promise.all([U+'js',U+'css'].map(u=>c.add(u).catch(()=>{})))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V&&x!=T).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
