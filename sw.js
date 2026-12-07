@@ -1,6 +1,6 @@
-const V='wani-v14',T='wani-tiles',U='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.';
+const V='wani-v15',T='wani-tiles',U='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.';
 const SH=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(async c=>{await c.addAll(SH);}).then(()=>self.skipWaiting())));
+self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(async c=>{await c.addAll(SH);await Promise.all(['pdf.min.mjs','pdf.worker.min.mjs'].map(u=>c.add(u).catch(()=>{})));}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V&&x!=T).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 async function trim(c){const k=await c.keys();if(k.length>500)for(const r of k.slice(0,k.length-500))await c.delete(r)}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
